@@ -11,23 +11,16 @@ Give an agent a "run SQL" tool on BigQuery or Snowflake and it will happily `SEL
 
 Not a previewer — a **spend governor**.
 
-## 30-second start
+## Quick start
 
-```bash
-uvx spendguard-mcp
-# or
-pipx install spendguard-mcp
-`
-*(Note: PyPI release (uvx spendguard-mcp) coming with v0.1.0)*
-```
+Follow the [per-client setup guide](docs/SETUP.md) to install the local
+stdio server and connect Claude Code, Claude Desktop, Cursor, or VS Code
+Copilot. See the [sample configuration](examples/.mcp.json.example) for
+warehouse environment variable names.
 
-Add to your MCP client (Claude Code, Cursor, Codex, Copilot — see `examples/.mcp.json.example`):
-
-```json
-{ "mcpServers": { "spendguard": { "command": "uvx", "args": ["spendguard-mcp"],
-  "env": { "BIGQUERY_PROJECT": "my-project",
-            "GOOGLE_APPLICATION_CREDENTIALS": "/path/to/sa.json" } } } }
-```
+First verify the connection using `describe_engine_capabilities`. The
+guide explains how to add credentials privately before estimating or
+executing SQL.
 
 Then ask your agent:
 
