@@ -173,17 +173,15 @@ class SnowflakeEngine(Engine):
             conn.close()
 
     def fetch_actual_cost(self, query_id: str) -> ActualCost:
-        """Reconcile via QUERY_HISTORY: bytes scanned and credits used.
+        """Reconcile scanned bytes and attributed query compute by query ID.
 
-        TODO (live): query SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY for
-        BYTES_SCANNED and CREDITS_USED_COMPUTE for the query_id, then convert
-        credits via pricing.snowflake.credits_to_usd with the account's real
-        $/credit. The stub below returns the shape; wire the SQL when a live
-        account is available for testing.
+        TODO (live): join ACCOUNT_USAGE.QUERY_HISTORY (BYTES_SCANNED) to
+        QUERY_ATTRIBUTION_HISTORY (CREDITS_ATTRIBUTED_COMPUTE plus optional
+        CREDITS_USED_QUERY_ACCELERATION). Preserve unknown costs; attribution
+        is delayed and excludes account-level charges. See
+        docs/SNOWFLAKE_RECONCILIATION.md for SQL, mapping and limitations.
         """
         raise NotImplementedError(
             "fetch_actual_cost for Snowflake needs a live account to validate "
-            "the ACCOUNT_USAGE.QUERY_HISTORY shape — see the TODO in "
-            "engines/snowflake.py. Implement against BYTES_SCANNED and "
-            "CREDITS_USED_COMPUTE, then convert with pricing.snowflake."
+            "query history and attribution — see docs/SNOWFLAKE_RECONCILIATION.md."
         )
